@@ -9,7 +9,7 @@ COPY Cargo.toml Cargo.lock main.rs ./
 RUN cargo build --release --locked
 
 # Этап 2: минимальный образ. Только бинарь, index.html и static; без apt-пакетов, curl и wget.
-FROM debian:bookworm-20261020-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8
+FROM debian:bookworm-20261218-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c
 
 # Непривилегированный пользователь; реальные UID/GID можно переопределить через user: в compose
 RUN groupadd --system --gid 1000 app \
